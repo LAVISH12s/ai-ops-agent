@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install backend deps
+        working-directory: backend
+        run: npm ci
+
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+
+      - name: Install frontend deps
+        working-directory: frontend
+        run: npm ci
+
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: npm test --silent
+
+      - name: Start backend
+        run: |
+          cd backend
+          node dist/index.js &
+          sleep 2
+
+      - name: Run backend unit tests
+        working-directory: backend
+        run: npm run test:unit --silent
+
+      - name: Run backend service tests
+        working-directory: backend
+        run: npm run test:services --silent
+
+      - name: Run AI integration script
+        run: node scripts/test_ai_integration.js
+
+      - name: Run simulate datadog script
+        run: node scripts/simulate_datadog.js
+
+      - name: Run actions verification script
+        run: node scripts/verify_actions.js
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps -r
+
+      - name: Run Playwright E2E tests
+        run: |
+          cd frontend
+          npx playwright install --with-deps
+          npx playwright test --config=playwright.config.ts --reporter=list

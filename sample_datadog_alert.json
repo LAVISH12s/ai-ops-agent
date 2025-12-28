@@ -1,0 +1,9 @@
+{
+  "title": "Host high CPU",
+  "message": "CPU usage exceeded 90% on host worker-1",
+  "priority": "high",
+  "alert": {
+    "title":"Host high CPU",
+    "severity":"critical"
+  }
+}

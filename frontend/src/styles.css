@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,body,#root{height:100%}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0b1220, #020617 70%);
+  color: #e5e7eb;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+@layer components {
+  .input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background-color: rgb(30 41 59);
+    border: 1px solid #1f2937;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    outline: none;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 2px #6366f1;
+  }
+}

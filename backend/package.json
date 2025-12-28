@@ -1,0 +1,42 @@
+{
+  "name": "ai-ops-agent-backend",
+  "version": "1.0.0",
+  "description": "Backend for Autonomous AI Ops Agent",
+  "main": "dist/index.js",
+  "author": "AI Ops",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.5.0",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "pg": "^8.11.0",
+    "uuid": "^9.0.0",
+    "ws": "^8.13.0",
+    "openai": "^4.6.0",
+    "dockerode": "^3.3.0",
+    "cors": "^2.8.5",
+    "ajv": "^8.12.0"
+  },
+  "devDependencies": {
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.6",
+    "eslint": "^8.0.0",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.5.1",
+    "@types/ws": "^8.5.4",
+    "vitest": "^1.0.0",
+    "@types/jest": "^29.5.3"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "lint": "eslint . --ext .ts",
+    "test": "vitest",
+    "test:ci": "vitest --run",
+    "test:unit": "vitest --run --dir src --include src/**/*.test.ts --include src/**/*.unit.test.ts",
+    "test:services": "vitest --run --dir src/services --include src/services/**/*.test.ts --include src/services/**/*.unit.test.ts"
+  }
+}
